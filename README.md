@@ -3,12 +3,12 @@
 Hardware-backed file encryption on an ESP32-S3 dongle. This repository is where
 the beta package is downloaded from, and where you report what you find.
 
-**The beta is live since 29 September 2026.** Current package: **`beta-2026-11-24`**,
-published 24 November 2026. A warning, in the app and on the dongle's serial console,
-that **the 24 words are not wallet words**. New firmware `a49d6b2`, which changes that
-text and nothing else: **Update firmware** installs it and keeps your words, PIN, files
-and licence. See
-[What changed in beta-2026-11-24](#what-changed-in-beta-2026-11-24).
+**The beta is live since 29 September 2026.** Current package: **`beta-2026-12-07`**,
+published 7 December 2026. App only: transfers are **two a year**, the app shows when the
+next one becomes possible, and halfway through a transfer it no longer points you at
+**Activate license**. The firmware is the same `a49d6b2` as in `beta-2026-11-24`, so **a
+dongle already on it needs nothing**: replace the app folder. See
+[What changed in beta-2026-12-07](#what-changed-in-beta-2026-12-07).
 
 The last change to how the firmware works came with `beta-2026-11-01`: the app can install it
 without a transfer, since **Update firmware** keeps your 24 words, your PIN, your files
@@ -195,6 +195,29 @@ artefact you received**, not the source.
 
 ---
 
+## What changed in beta-2026-12-07
+
+**App only. The firmware is unchanged (`a49d6b2`).**
+
+- **Two transfers a year, not three.** The licence server has allowed two per licence on a
+  rolling 365-day window since 28 November; the app's texts now say so. Past the limit,
+  the last step of **Transfer license** is refused with the date the oldest transfer
+  leaves the window and the server's note to write to security@lake8.dev. ⚠️ The limit is
+  found only at that last step, after the chip has been rebuilt with the same 24 words.
+  Your files still open, but **if you rebuilt the dongle you were using, it cannot encrypt**
+  until that date or until support moves the licence. Unlike **New identity**, the wizard
+  does not check the limit before erasing the chip yet.
+- **Halfway through a transfer** (chip rebuilt, licence not yet moved) the main window
+  said "The dongle has no license · activate one" and offered **Activate license**, which
+  cannot work there. It now says the dongle is not authorized on the licence and points at
+  **Transfer license**, and Activate is not offered.
+- **Seen before publishing:** both on a blank ESP32-S3 against the test licence server,
+  with this source: two transfers, then the limit with its date and note; the half-way
+  state with the corrected line. The production package was started once, not walked
+  through a transfer.
+
+---
+
 ## What changed in beta-2026-11-24
 
 **A warning that the 24 words are not wallet words: new firmware and a few lines in the app.**
@@ -325,7 +348,7 @@ you the licence; this keeps it.
 *(Steps 3 and 4 as they were with the `90d0cd9` firmware. Since `beta-2026-11-01` the
 chip makes the new seed itself — see above.)*
 
-- **Once per licence every 365 days**, separate from the three transfers. The expiry
+- **Once per licence every 365 days**, separate from the two transfers. The expiry
   date does not change.
 - **The old 24 words are retired:** they can no longer activate a licence. Keep them only
   while something you need is still encrypted with them — they rebuild the old identity,
@@ -447,7 +470,7 @@ where they are, because the write never reaches the `nvs` partition, and that ru
 > write the whole image from address `0x0`, `nvs` included: the chip starts over with a
 > new identity and the app shows you **24 new words**. Your files and your licence
 > belong to the old ones. If it has already happened, **Transfer license** with your
-> old 24 words puts them back, at the cost of one of the licence's three transfers a
+> old 24 words puts them back, at the cost of one of the licence's two transfers a
 > year.
 
 **Transfer license** is for a dongle that is broken, lost or stolen: it moves the

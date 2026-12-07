@@ -3,12 +3,11 @@
 Hardware-backed file encryption on an ESP32-S3 dongle. This repository is where
 the beta package is downloaded from, and where you report what you find.
 
-**The beta is live since 29 September 2026.** Current package: **`beta-2026-12-07`**,
-published 7 December 2026. App only: transfers are **two a year**, the app shows when the
-next one becomes possible, and halfway through a transfer it no longer points you at
-**Activate license**. The firmware is the same `a49d6b2` as in `beta-2026-11-24`, so **a
-dongle already on it needs nothing**: replace the app folder. See
-[What changed in beta-2026-12-07](#what-changed-in-beta-2026-12-07).
+**The beta is live since 29 September 2026.** Current package: **`beta-2026-12-07b`**,
+published 7 December 2026. App only: when a licence has used its **two transfers a
+year**, **Transfer license** now stops before it erases anything. The firmware is the same
+`a49d6b2` as in `beta-2026-11-24`, so **a dongle already on it needs nothing**: replace
+the app folder. See [What changed in beta-2026-12-07b](#what-changed-in-beta-2026-12-07b).
 
 The last change to how the firmware works came with `beta-2026-11-01`: the app can install it
 without a transfer, since **Update firmware** keeps your 24 words, your PIN, your files
@@ -192,6 +191,27 @@ Select-String -Path .\SHA256SUMS.txt -Pattern '([0-9a-f]{64})\s+(.+)' | ForEach-
 are not byte-for-byte reproducible — two builds twenty minutes apart from
 identical sources produce different hashes. The published hash identifies **the
 artefact you received**, not the source.
+
+---
+
+## What changed in beta-2026-12-07b
+
+**App only. The firmware is unchanged (`a49d6b2`).**
+
+- **Transfer license checks the limit before it erases the chip.** When you leave its
+  first step, and again before *Program*, it asks the licence server about the dongle
+  that is plugged in. If that licence has used its two transfers for the last 365 days,
+  it stops with **"No transfer left"** and the date the next one becomes possible.
+  Nothing is erased, and that dongle keeps working. This closes the ⚠️ in beta-2026-12-07
+  below.
+- If the plugged-in dongle is locked, or missing, or the server cannot be reached, the
+  check is skipped and the wizard goes on as before, with the limit still enforced at
+  its last step.
+- **Seen before publishing:** on a blank ESP32-S3 against the test licence server with
+  this source. A new licence and two transfers, then the third stopped at its first step
+  with the date, before the 24 words and with no flash. Afterwards the licence on the chip
+  was still valid. The production server has answered with the same fields since
+  7 December. The production package was started once, not walked through a transfer.
 
 ---
 
